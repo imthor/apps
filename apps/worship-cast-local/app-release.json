@@ -1,18 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.1",
-  "versionCode": 2,
+  "version": "0.1.2",
+  "versionCode": 3,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-07T16:38:23Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/worship-cast-local-v0.1.1/worship-cast-local-v0.1.1.apk",
-  "sizeBytes": 16555000,
-  "sha256": "9b35f49b774bcd9dff8f68c7b3df49bcf3b0227e4a8a7e35c95ff88f9f8d55c0",
+  "publishedAt": "2026-12-07T16:57:10Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/worship-cast-local-v0.1.2/worship-cast-local-v0.1.2.apk",
+  "sizeBytes": 16555292,
+  "sha256": "b4d0672f0100406d7780d9551fa7a5cc6261369e10143380cd60b717dbbe8ffd",
   "releaseNotes": [
-    "Redesigned Connect display bottom sheet with single-open accordion (Open on a laptop, Cast to TV, Use phone hotspot).",
-    "Added native Android Share action for projector and hotspot URLs, plus collapsible Other addresses.",
-    "Fixed System dark mode detection on Android so System theme follows your phone's dark/light setting."
+    "Fixed IP addresses getting vertically clipped in the Connect display sheet (Hotspot address and Other addresses).",
+    "Disabled anonymous usage logging by default when analytics is not configured and removed internal configuration hints from Settings."
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "versionCode": 3,
+      "notes": [
+        "Fixed IP addresses getting vertically clipped in the Connect display sheet (Hotspot address and Other addresses).",
+        "Disabled anonymous usage logging by default when analytics is not configured and removed internal configuration hints from Settings."
+      ]
+    },
     {
       "version": "0.1.1",
       "versionCode": 2,
