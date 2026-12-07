@@ -1,19 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0",
-  "versionCode": 1,
+  "version": "0.1.1",
+  "versionCode": 2,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-07T15:28:13Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/worship-cast-local-v0.1.0/worship-cast-local-v0.1.0.apk",
-  "sizeBytes": 16546880,
-  "sha256": "5506353031c7e982b9b663a1d592045acc516b5b0acb180a9e825d0afd84671f",
+  "publishedAt": "2026-12-07T16:38:23Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/worship-cast-local-v0.1.1/worship-cast-local-v0.1.1.apk",
+  "sizeBytes": 16555000,
+  "sha256": "9b35f49b774bcd9dff8f68c7b3df49bcf3b0227e4a8a7e35c95ff88f9f8d55c0",
   "releaseNotes": [
-    "Initial v0.1.0 release of WorshipCast for Android.",
-    "Direct phone-to-projector streaming over shared Wi-Fi or local phone hotspot.",
-    "Native Android Cast & dedicated second-screen TV presentation mode.",
-    "Material 3 presenter UI with live preview, slide editing, display styling, viewer count, and in-app updates."
+    "Redesigned Connect display bottom sheet with single-open accordion (Open on a laptop, Cast to TV, Use phone hotspot).",
+    "Added native Android Share action for projector and hotspot URLs, plus collapsible Other addresses.",
+    "Fixed System dark mode detection on Android so System theme follows your phone's dark/light setting."
   ],
   "changelog": [
+    {
+      "version": "0.1.1",
+      "versionCode": 2,
+      "notes": [
+        "Redesigned Connect display bottom sheet with single-open accordion (Open on a laptop, Cast to TV, Use phone hotspot).",
+        "Added native Android Share action for projector and hotspot URLs, plus collapsible Other addresses.",
+        "Fixed System dark mode detection on Android so System theme follows your phone's dark/light setting."
+      ]
+    },
     {
       "version": "0.1.0",
       "versionCode": 1,
