@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "versionCode": 1,
+  "minSupportedVersionCode": 1,
+  "publishedAt": "2026-12-07T15:28:13Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/worship-cast-local-v0.1.0/worship-cast-local-v0.1.0.apk",
+  "sizeBytes": 16546880,
+  "sha256": "5506353031c7e982b9b663a1d592045acc516b5b0acb180a9e825d0afd84671f",
+  "releaseNotes": [
+    "Initial v0.1.0 release of WorshipCast for Android.",
+    "Direct phone-to-projector streaming over shared Wi-Fi or local phone hotspot.",
+    "Native Android Cast & dedicated second-screen TV presentation mode.",
+    "Material 3 presenter UI with live preview, slide editing, display styling, viewer count, and in-app updates."
+  ],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "versionCode": 1,
+      "notes": [
+        "Initial v0.1.0 release of WorshipCast for Android.",
+        "Direct phone-to-projector streaming over shared Wi-Fi or local phone hotspot.",
+        "Native Android Cast & dedicated second-screen TV presentation mode.",
+        "Material 3 presenter UI with live preview, slide editing, display styling, viewer count, and in-app updates."
+      ]
+    }
+  ]
+}
