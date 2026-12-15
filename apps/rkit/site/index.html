@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-accent="building">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      let stored = null;
+      try {
+        const val = localStorage.getItem("theme");
+        if (val === "light" || val === "dark") stored = val;
+      } catch {}
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", stored ?? "light dark");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", stored ?? (systemDark ? "dark" : "light"));
+    })();
+  </script>
+  <title>rkit — Rust CLI Toolkit for Git Repo Management</title>
+  <meta name="description" content="A fast Rust CLI toolkit published on crates.io for organizing, scanning, and navigating Git clones, with fzf shell extensions like cdc and edit." />
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" />
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="https://blog.justi.in/">
+        <small>Justin Thomas&rsquo;s</small>
+        The Octopus Mind
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../">Apps</a>
+          <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a href="https://github.com/imthor/apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-btn"
+          class="theme-toggle"
+          title="Switch color theme"
+          aria-label="Switch color theme"
+          aria-live="polite"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" class="wrap-narrow">
+    <a class="back-link" href="../">&larr; All Software</a>
+
+    <div class="app-hero">
+      <img class="hero-icon" src="./icon.png" alt="rkit logo" width="64" height="64" />
+      <div>
+        <h1>rkit</h1>
+        <p class="sub">A minimal, fast Rust CLI for organizing and navigating Git clones.</p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div class="cta-row">
+        <a class="btn-primary" href="https://crates.io/crates/rkit" target="_blank" rel="noopener noreferrer">View on crates.io</a>
+        <code class="install-cmd">cargo install rkit</code>
+      </div>
+      <div class="cta-meta">v0.2.0 &middot; Rust CLI &middot; MIT License &middot; Published on crates.io</div>
+      <div class="links-row">
+        <a href="https://github.com/imthor/rkit" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a>
+        <a href="https://crates.io/crates/rkit" target="_blank" rel="noopener noreferrer">crates.io &#8599;</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <p>Pair <strong>rkit</strong> with <code>fzf</code> and its optional shell extensions (<code>cdc</code>, <code>edit</code>, <code>clone</code>) to keep every cloned repository neatly organized by host and organization&mdash;and fuzzy-jump straight into any repo from anywhere in your terminal.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Smart <code>clone</code></h3>
+        <p>Automatically clones repositories into a clean, predictable directory hierarchy organized by domain and organization.</p>
+      </div>
+      <div class="feature">
+        <h3>Fast Parallel <code>ls</code></h3>
+        <p>High-performance parallel Git repository scanner with configurable search depth, thread count, and filesystem boundaries.</p>
+      </div>
+      <div class="feature">
+        <h3><code>fzf</code> + <code>cdc</code> Navigation</h3>
+        <p>Install the Zsh, Bash, or Fish shell extensions to fuzzy-search all cloned repos with <code>cdc [query]</code> or open them directly with <code>edit [query]</code>.</p>
+      </div>
+      <div class="feature">
+        <h3>Inspect with <code>view</code></h3>
+        <p>Quickly inspect repository metadata and status across your workspace without manually hunting through folders.</p>
+      </div>
+    </div>
+
+    <section class="section-box">
+      <h2>Quick Setup</h2>
+      <pre class="code-block"><code># 1. Install rkit from crates.io
+cargo install rkit
+
+# 2. Optional: install fzf shell extensions (cdc, edit, clone)
+# Zsh:
+zsh &lt; &lt;(curl -sSL https://raw.githubusercontent.com/imthor/rkit/main/install.sh)
+
+# Fish:
+curl -sSL https://raw.githubusercontent.com/imthor/rkit/main/install.fish | fish</code></pre>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <div class="footer-links">
+        <span>The Octopus Mind &middot; &copy; Justin Thomas</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="../">All Software</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog &#8599;</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/imthor" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../theme.js"></script>
+</body>
+</html>

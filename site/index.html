@@ -19,7 +19,7 @@
     })();
   </script>
   <title>Apps — Justin Thomas</title>
-  <meta name="description" content="Direct Android APK downloads, release manifests, and details for Word &amp; Prayer, WorshipCast, Balloon Pop, and Animal Sounds." />
+  <meta name="description" content="Direct Android APK downloads, Rust CLI tools, and release manifests for Word &amp; Prayer, WorshipCast, Balloon Pop, Animal Sounds, and rkit." />
   <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,22 +64,72 @@
   <main id="main-content" class="wrap">
     <section class="intro">
       <div>
-        <p class="kicker">Building &middot; Android</p>
+        <p class="kicker">Building &middot; Software</p>
         <h1>Software &amp; Releases</h1>
-        <p class="lede">Offline-first builds, direct APK downloads, and release manifests &mdash; no ads or clutter.</p>
+        <p class="lede">Offline-first Android apps and small CLI tools &mdash; built without ads or clutter, with more on the way.</p>
       </div>
       <div class="index-note">
-        <span class="kicker">Direct APKs</span>
-        <span>__APP_COUNT__ &middot; Android</span>
+        <span class="kicker">Active Workbench</span>
+        <span>__APP_COUNT__ &middot; more coming soon</span>
       </div>
     </section>
 
-    <section class="desk" aria-label="Published releases">
+    <div class="filter-bar" role="tablist" aria-label="Filter software by category">
+      <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">
+        All <span class="tab-count">__TOTAL_COUNT__</span>
+      </button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="android">
+        Android Apps <span class="tab-count">__ANDROID_COUNT__</span>
+      </button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="cli">
+        CLI &amp; Developer Tools <span class="tab-count">__TOOL_COUNT__</span>
+      </button>
+    </div>
+
+    <section class="desk" id="android-apps" data-group="android" aria-labelledby="android-heading">
+      <p id="android-heading" class="kicker section-kicker">Android Apps</p>
       <div class="app-list">
         __APP_CARDS__
       </div>
     </section>
+
+    <section class="desk desk-sub" id="cli-tools" data-group="cli" aria-labelledby="cli-heading">
+      <p id="cli-heading" class="kicker section-kicker">CLI &amp; Developer Tools</p>
+      <div class="app-list">
+        __TOOL_CARDS__
+      </div>
+    </section>
+
+    <aside class="workbench-note" aria-label="Upcoming projects">
+      <p class="kicker">More on the workbench</p>
+      <p class="workbench-copy">
+        New offline-first Android apps and developer tools are added here as they ship. Follow updates on
+        <a href="https://github.com/imthor/apps/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        or read what I&rsquo;m building on
+        <a href="https://blog.justi.in/building/" target="_blank" rel="noopener noreferrer">The Octopus Mind</a>.
+      </p>
+    </aside>
   </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll(".filter-tab");
+      const groups = document.querySelectorAll("[data-group]");
+      if (!tabs.length || !groups.length) return;
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.filter;
+          tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          groups.forEach((section) => {
+            const visible = target === "all" || section.dataset.group === target;
+            section.hidden = !visible;
+            section.classList.toggle("desk-sub", target === "all" && section.id === "cli-tools");
+          });
+        });
+      });
+    })();
+  </script>
 
   <div class="wrap">
     <footer class="site-footer">

@@ -6,6 +6,10 @@
   "tagline": "Offline-first daily scripture readings, reflections, and prayers for Android in English, Hindi, and Malayalam.",
   "summary": "A calm, ad-free daily devotional app pairing Scripture readings with short reflections, a question to ponder, and a closing prayer. Includes an offline-ready 4×3 / 4×2 home-screen widget, daily reading reminders, Today in the Church cards, and in-app updates.",
   "platform": "android",
+  "playStore": {
+    "status": "testing",
+    "label": "Play Store · In Closed Testing"
+  },
   "releaseRepo": "imthor/wnp",
   "releaseUrl": "https://github.com/imthor/wnp/releases/tag/v0.5.2",
   "links": [

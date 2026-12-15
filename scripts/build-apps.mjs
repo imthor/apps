@@ -148,6 +148,22 @@ function copyDirRecursive(src, dest, replacements = null) {
   }
 }
 
+function renderPlayStoreBadge(playStore) {
+  if (!isObject(playStore) || !playStore.status) return '';
+  const iconSvg =
+    '<svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="M4.5 3.4a1.5 1.5 0 0 0-1.5 1.5v14.2a1.5 1.5 0 0 0 2.26 1.29l12.4-7.1a1.5 1.5 0 0 0 0-2.58L5.26 3.61A1.5 1.5 0 0 0 4.5 3.4Z"/>' +
+    '</svg>';
+  const label = escapeHtml(
+    playStore.label ||
+      (playStore.status === 'live' ? 'Google Play' : 'Play Store · In Closed Testing')
+  );
+  if (playStore.status === 'live' && typeof playStore.url === 'string' && playStore.url.trim()) {
+    return `<a class="badge badge-play badge-play-live" href="${escapeHtml(playStore.url.trim())}" target="_blank" rel="noopener noreferrer">${iconSvg}<span>${label}</span></a>`;
+  }
+  return `<span class="badge badge-play">${iconSvg}<span>${label}</span></span>`;
+}
+
 function renderReleaseNotesHtml(release) {
   if (!release || !release.releaseNotes || release.releaseNotes.length === 0) {
     return '';
@@ -198,18 +214,30 @@ for (const slug of slugs) {
     console.log(`ℹ ${slug}: no app-release.json yet (pre-release landing page only)`);
   }
 
-  const apkUrl = release ? release.apkUrl : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`;
+  const isCli = meta.platform === 'cli';
+  const apkUrl = isCli
+    ? meta.ctaUrl || meta.releaseUrl || `https://github.com/${REPO_OWNER}/${slug}`
+    : release
+      ? release.apkUrl
+      : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`;
   const releaseUrl =
     meta.releaseUrl ||
     (release
       ? `https://github.com/${meta.releaseRepo || `${REPO_OWNER}/${REPO_NAME}`}/releases`
       : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`);
-  const versionLabel = release
-    ? `v${release.version} · Android APK · ${formatSizeMb(release.sizeBytes)}`
-    : 'Coming soon · Android APK';
-  const ctaLabel = release ? `Download v${release.version} (APK)` : 'View Releases on GitHub';
+  const versionLabel = isCli
+    ? meta.versionLabel || 'CLI Tool'
+    : release
+      ? `v${release.version} · Android APK · ${formatSizeMb(release.sizeBytes)}`
+      : 'Coming soon · Android APK';
+  const ctaLabel = isCli
+    ? meta.ctaLabel || 'View Project'
+    : release
+      ? `Download v${release.version} (APK)`
+      : 'View Releases on GitHub';
   const publishedDate = release ? formatDate(release.publishedAt) : '';
   const hasIcon = fs.existsSync(path.join(appDir, 'site', 'icon.png'));
+  const playStoreHtml = renderPlayStoreBadge(meta.playStore);
 
   const appSiteDir = path.join(appDir, 'site');
   if (fs.existsSync(appSiteDir)) {
@@ -221,6 +249,7 @@ for (const slug of slugs) {
       __PUBLISHED_DATE__: escapeHtml(publishedDate),
       __SHA256__: escapeHtml(release ? release.sha256 : ''),
       __RELEASE_NOTES__: renderReleaseNotesHtml(release),
+      __PLAY_STORE_BADGE__: playStoreHtml,
     });
   }
 
@@ -228,6 +257,7 @@ for (const slug of slugs) {
     slug,
     order: typeof meta.order === 'number' ? meta.order : Number.MAX_SAFE_INTEGER,
     name: meta.name,
+    platform: meta.platform || 'android',
     category: meta.category || '',
     tagline: meta.tagline || '',
     summary: meta.summary || meta.tagline || '',
@@ -236,43 +266,53 @@ for (const slug of slugs) {
     apkUrl,
     releaseUrl,
     publishedDate,
+    installCommand: meta.installCommand || '',
+    playStoreHtml,
     hasIcon,
-    hasRelease: Boolean(release),
+    hasRelease: Boolean(release) || isCli,
+    isCli,
     links: Array.isArray(meta.links) ? meta.links : [],
   });
 }
 
 appSummaries.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 
-// Build root hub page
-const cardsHtml = appSummaries
-  .map((app) => {
-    const slugEncoded = encodeURIComponent(app.slug);
-    const iconHtml = app.hasIcon
+function renderCardHtml(app) {
+  const slugEncoded = encodeURIComponent(app.slug);
+  const iconHtml = app.hasIcon
+    ? `<a class="icon-link" href="./${slugEncoded}/" aria-label="${escapeHtml(app.name)} details">
+          <img class="app-icon" src="./${slugEncoded}/icon.png" alt="${escapeHtml(app.name)} logo" width="54" height="54" decoding="async" />
+        </a>`
+    : app.isCli
       ? `<a class="icon-link" href="./${slugEncoded}/" aria-label="${escapeHtml(app.name)} details">
-            <img class="app-icon" src="./${slugEncoded}/icon.png" alt="${escapeHtml(app.name)} logo" width="54" height="54" decoding="async" />
-          </a>`
+          <span class="app-icon tool-icon-glyph" aria-hidden="true">&gt;_</span>
+        </a>`
       : '';
-    const categoryHtml = app.category
-      ? `<span class="pill">${escapeHtml(app.category)}</span>`
-      : '';
-    const badgeClass = app.hasRelease ? 'badge badge-live' : 'badge';
+  const categoryHtml = app.category
+    ? `<span class="pill">${escapeHtml(app.category)}</span>`
+    : '';
+  const badgeClass = app.hasRelease ? 'badge badge-live' : 'badge';
 
-    const extraLinks = [
-      `<a class="link-chip" href="./${slugEncoded}/">App Page</a>`,
-      ...(app.hasRelease
-        ? [
-            `<a class="link-chip" href="${escapeHtml(app.releaseUrl)}" target="_blank" rel="noopener noreferrer">GitHub Release</a>`,
-            `<a class="link-chip" href="./${slugEncoded}/v1/app.json">v1/app.json</a>`,
-          ]
-        : []),
-      ...app.links.map((link) => {
-        const attrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a class="link-chip" href="${escapeHtml(link.href)}"${attrs}>${escapeHtml(link.label)}</a>`;
-      }),
-    ].join('\n            ');
+  const extraLinks = [
+    `<a class="link-chip" href="./${slugEncoded}/">${app.isCli ? 'Details' : 'App Page'}</a>`,
+    ...(!app.isCli && app.hasRelease
+      ? [
+          `<a class="link-chip" href="${escapeHtml(app.releaseUrl)}" target="_blank" rel="noopener noreferrer">GitHub Release</a>`,
+          `<a class="link-chip" href="./${slugEncoded}/v1/app.json">v1/app.json</a>`,
+        ]
+      : []),
+    ...app.links.map((link) => {
+      const attrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a class="link-chip" href="${escapeHtml(link.href)}"${attrs}>${escapeHtml(link.label)}</a>`;
+    }),
+  ].join('\n            ');
 
-    return `
+  const ctaAttrs = app.isCli ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const installHtml = app.installCommand
+    ? `<code class="install-cmd">${escapeHtml(app.installCommand)}</code>`
+    : '';
+
+  return `
       <article class="app-card">
         <div class="card-top">
           ${iconHtml}
@@ -282,26 +322,42 @@ const cardsHtml = appSummaries
                 <h2><a href="./${slugEncoded}/">${escapeHtml(app.name)}</a></h2>
                 ${categoryHtml}
               </div>
-              <span class="${badgeClass}">${escapeHtml(app.versionLabel)}</span>
+              <div class="badge-group">
+                ${app.playStoreHtml}
+                <span class="${badgeClass}">${escapeHtml(app.versionLabel)}</span>
+              </div>
             </div>
             <p class="summary">${escapeHtml(app.summary)}</p>
           </div>
         </div>
         <div class="card-actions">
-          <a class="btn-primary" href="${escapeHtml(app.apkUrl)}">${escapeHtml(app.ctaLabel)}</a>
+          <div class="cta-row">
+            <a class="btn-primary" href="${escapeHtml(app.apkUrl)}"${ctaAttrs}>${escapeHtml(app.ctaLabel)}</a>
+            ${installHtml}
+          </div>
           <div class="meta-links">
             ${extraLinks}
           </div>
         </div>
       </article>`;
-  })
-  .join('\n');
+}
+
+const androidApps = appSummaries.filter((a) => !a.isCli);
+const cliTools = appSummaries.filter((a) => a.isCli);
+
+// Build root hub page
+const cardsHtml = androidApps.map(renderCardHtml).join('\n');
+const toolCardsHtml = cliTools.map(renderCardHtml).join('\n');
 
 if (fs.existsSync(SITE_DIR)) {
-  const countLabel = `${appSummaries.length} ${appSummaries.length === 1 ? 'release' : 'releases'}`;
+  const countLabel = `${appSummaries.length} ${appSummaries.length === 1 ? 'project' : 'projects'}`;
   copyDirRecursive(SITE_DIR, DIST_DIR, {
     __APP_CARDS__: cardsHtml,
+    __TOOL_CARDS__: toolCardsHtml,
     __APP_COUNT__: escapeHtml(countLabel),
+    __TOTAL_COUNT__: String(appSummaries.length),
+    __ANDROID_COUNT__: String(androidApps.length),
+    __TOOL_COUNT__: String(cliTools.length),
   });
 }
 

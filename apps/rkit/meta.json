@@ -1,0 +1,25 @@
+{
+  "name": "rkit",
+  "slug": "rkit",
+  "order": 1,
+  "category": "CLI · Rust",
+  "platform": "cli",
+  "versionLabel": "v0.2.0 · crates.io",
+  "ctaLabel": "View on crates.io",
+  "ctaUrl": "https://crates.io/crates/rkit",
+  "installCommand": "cargo install rkit",
+  "tagline": "A fast Rust CLI toolkit for organizing, scanning, and navigating Git repositories — paired with fzf shell extensions like cdc and edit.",
+  "summary": "Minimal, high-performance Rust CLI for managing cloned Git repositories by domain and organization. Pair it with fzf and the included shell functions (cdc, edit, clone) to jump straight into any local repo in seconds.",
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/imthor/rkit",
+      "external": true
+    },
+    {
+      "label": "crates.io",
+      "href": "https://crates.io/crates/rkit",
+      "external": true
+    }
+  ]
+}

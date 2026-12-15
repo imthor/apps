@@ -403,11 +403,139 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--meta-color);
 }
 
+/* ===== Filter Bar ===== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 0 18px;
+}
+
+.filter-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  background: transparent;
+  color: var(--quiet);
+  font: 600 12.5px/1.2 var(--sans);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.filter-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-ink);
+}
+
+.tab-count {
+  font: 700 11px/1 var(--sans);
+  opacity: 0.78;
+}
+
+/* ===== Workbench Note ===== */
+.workbench-note {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--line) 75%, transparent);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.workbench-note .kicker {
+  margin: 0 0 6px;
+  color: var(--accent);
+}
+
+.workbench-copy {
+  margin: 0;
+  color: var(--quiet);
+  font: 430 0.9rem/1.55 var(--sans);
+}
+
+.workbench-copy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.workbench-copy a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
 /* ===== Hub Desk & App Cards ===== */
 .desk {
   margin-top: 4px;
   border-top: 1px solid var(--line);
-  padding-top: 22px;
+  padding-top: 18px;
+}
+
+.desk-sub {
+  margin-top: 30px;
+}
+
+.section-kicker {
+  margin: 0 0 14px;
+  color: var(--meta-color);
+}
+
+.tool-icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  color: var(--accent);
+  font: 700 1.05rem/1 var(--mono);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.install-cmd {
+  font: 500 12.5px/1.2 var(--mono);
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--ink);
+  user-select: all;
+}
+
+.code-block {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
+  overflow-x: auto;
+  font: 400 13px/1.6 var(--mono);
+}
+
+.code-block code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
 }
 
 .app-list {
@@ -500,7 +628,17 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   border-radius: 999px;
 }
 
+.badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font: 600 11.5px/1.2 var(--sans);
   color: var(--quiet);
   background: var(--muted);
@@ -514,6 +652,23 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--accent-exploring);
   background: color-mix(in srgb, var(--accent-exploring) 12%, transparent);
   border-color: color-mix(in srgb, var(--accent-exploring) 30%, transparent);
+}
+
+.badge-play {
+  color: var(--accent-living);
+  background: color-mix(in srgb, var(--accent-living) 11%, transparent);
+  border-color: color-mix(in srgb, var(--accent-living) 28%, transparent);
+  text-decoration: none;
+}
+
+.badge-play-live:hover {
+  border-color: var(--accent-living);
+}
+
+.play-icon {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
 }
 
 .summary {

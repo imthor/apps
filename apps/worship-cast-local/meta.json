@@ -6,6 +6,10 @@
   "tagline": "Offline phone-to-projector worship presentation over local Wi-Fi or a phone-hosted hotspot.",
   "summary": "Turn your Android phone into a local presentation server for church or group worship with zero internet required. Connect any projector laptop over Wi-Fi or a direct phone hotspot, cast to a second display, edit lyrics live, and customize typography and styling in real time.",
   "platform": "android",
+  "playStore": {
+    "status": "testing",
+    "label": "Play Store · In Closed Testing"
+  },
   "releaseUrl": "https://github.com/imthor/apps/releases/tag/worship-cast-local-v0.1.2",
   "links": []
 }
