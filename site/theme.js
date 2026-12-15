@@ -5,6 +5,7 @@
   const LIGHT = "light";
   const DARK = "dark";
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  let inMemoryScheme = null;
 
   function getSystemScheme() {
     return darkQuery.matches ? DARK : LIGHT;
@@ -15,7 +16,17 @@
       const val = localStorage.getItem(THEME_KEY);
       return val === LIGHT || val === DARK ? val : null;
     } catch {
-      return null;
+      return inMemoryScheme;
+    }
+  }
+
+  function saveScheme(scheme) {
+    inMemoryScheme = scheme;
+    try {
+      if (scheme) localStorage.setItem(THEME_KEY, scheme);
+      else localStorage.removeItem(THEME_KEY);
+    } catch {
+      // The in-memory preference still applies for this page.
     }
   }
 
@@ -49,28 +60,18 @@
         themeColorMeta.setAttribute("content", bgColor);
       }
     }
+
+    for (const link of document.querySelectorAll('a[href^="https://blog.justi.in/"]')) {
+      if (!link.hash || /^#theme=(light|dark|system)$/.test(link.hash)) {
+        link.hash = `theme=${stored ?? "system"}`;
+      }
+    }
   }
 
   function toggleScheme() {
     const current = getResolvedScheme();
     const target = current === DARK ? LIGHT : DARK;
-    const system = getSystemScheme();
-
-    try {
-      if (target !== system) {
-        localStorage.setItem(THEME_KEY, target);
-      } else {
-        localStorage.removeItem(THEME_KEY);
-      }
-    } catch {
-      document.documentElement.setAttribute("data-theme", target);
-      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-      if (colorSchemeMeta) {
-        colorSchemeMeta.setAttribute("content", target);
-      }
-      return;
-    }
-
+    saveScheme(target === getSystemScheme() ? null : target);
     reflectPreference();
   }
 
@@ -83,7 +84,14 @@
     }
   }
 
+  const incoming = location.hash.match(/^#theme=(light|dark|system)$/)?.[1];
+  if (incoming) {
+    saveScheme(incoming === "system" ? null : incoming);
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
+
   if (document.readyState === "loading") {
+    reflectPreference();
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();

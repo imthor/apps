@@ -5,19 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="" />
-  <script>
-    (function () {
-      let stored = null;
-      try {
-        const val = localStorage.getItem("theme");
-        if (val === "light" || val === "dark") stored = val;
-      } catch {}
-      const meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) meta.setAttribute("content", stored ?? "light dark");
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", stored ?? (systemDark ? "dark" : "light"));
-    })();
-  </script>
+  <script src="./theme.js"></script>
   <title>Apps — Justin Thomas</title>
   <meta name="description" content="Direct Android APK downloads, Rust CLI tools, and release manifests for Word &amp; Prayer, WorshipCast, Balloon Pop, Animal Sounds, and rkit." />
   <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png" />
@@ -145,6 +133,5 @@
     </footer>
   </div>
 
-  <script src="./theme.js"></script>
 </body>
 </html>
