@@ -1,25 +1,31 @@
 {
   "schemaVersion": 1,
-  "version": "2.2.0",
-  "versionCode": 2,
+  "version": "2.2.1",
+  "versionCode": 3,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-15T19:52:00Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/animal-sounds-v2.2.0/animal-sounds-v2.2.0.apk",
-  "sizeBytes": 43584033,
-  "sha256": "10f9cdfc8d4650ee4edb8ea6c3fbd040e96898c302e2b2d666cf88c8a2e5141c",
+  "publishedAt": "2026-12-15T20:01:00Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/animal-sounds-v2.2.1/animal-sounds-v2.2.1.apk",
+  "sizeBytes": 17590033,
+  "sha256": "74489499e4cfe485d10d01e49cad4fab79a9735a3b35c62e0669b0c62ce332a1",
   "releaseNotes": [
-    "Expanded to 41 high-resolution illustrations across 6 categories: Animals (17), Birds (7, including Peacock, Crow, Pigeon, Parrot), Playtime (4), Outside (6), Musical instruments (4), and Everyday things (3).",
-    "Added Explore together / Parent options (hold the picture name for 1.5s) with Shuffle everything, per-category selection, and editable Favourites.",
-    "Added selectable English voice/accent (defaults to Indian English) and speech speed presets (Extra slow, Slow, Usual) with live preview and Android Voice settings shortcut.",
-    "Added toddler-safe deliberate horizontal swipe thresholds that ignore short finger slips, diagonal drags, and multi-finger touches."
+    "Added easy top navigation buttons on the play screen: a collection Menu button on the left (categories, favourites, voice & speed) and an Updates button on the right (highlighted when an update is available).",
+    "Reduced APK size by 60% (from 41.6 MB down to 16.8 MB) using lossless native library compression and 1024px visually lossless WebP artwork with full alpha transparency."
   ],
   "changelog": [
+    {
+      "version": "2.2.1",
+      "versionCode": 3,
+      "notes": [
+        "Added easy top navigation buttons on the play screen: a collection Menu button on the left (categories, favourites, voice & speed) and an Updates button on the right (highlighted when an update is available).",
+        "Reduced APK size by 60% (from 41.6 MB down to 16.8 MB) using lossless native library compression and 1024px visually lossless WebP artwork with full alpha transparency."
+      ]
+    },
     {
       "version": "2.2.0",
       "versionCode": 2,
       "notes": [
         "Expanded to 41 high-resolution illustrations across 6 categories: Animals (17), Birds (7, including Peacock, Crow, Pigeon, Parrot), Playtime (4), Outside (6), Musical instruments (4), and Everyday things (3).",
-        "Added Explore together / Parent options (hold the picture name for 1.5s) with Shuffle everything, per-category selection, and editable Favourites.",
+        "Added Explore together / Parent options with Shuffle everything, per-category selection, and editable Favourites.",
         "Added selectable English voice/accent (defaults to Indian English) and speech speed presets (Extra slow, Slow, Usual) with live preview and Android Voice settings shortcut.",
         "Added toddler-safe deliberate horizontal swipe thresholds that ignore short finger slips, diagonal drags, and multi-finger touches."
       ]
