@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minSupportedVersionCode": 1,
+  "publishedAt": "2026-12-15T18:45:00Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/animal-sounds-v1.0.0/animal-sounds-v1.0.0.apk",
+  "sizeBytes": 21584360,
+  "sha256": "9b6193ec6ef66087d61b4204c68c8d0df485cecf67d32ad5514879e549e2c8a9",
+  "releaseNotes": [
+    "Initial Android v1.0.0 release of Animal Sounds — a calm, toddler-friendly animal discovery app.",
+    "Swipe through 20 friendly animals on a distraction-free black background and tap any animal to see a gentle bounce and hear its spoken name.",
+    "Built-in SHA-256 verified in-app updater with zero ads, zero analytics, and AD_ID explicitly blocked."
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "notes": [
+        "Initial Android v1.0.0 release of Animal Sounds — a calm, toddler-friendly animal discovery app.",
+        "Swipe through 20 friendly animals on a distraction-free black background and tap any animal to see a gentle bounce and hear its spoken name.",
+        "Built-in SHA-256 verified in-app updater with zero ads, zero analytics, and AD_ID explicitly blocked."
+      ]
+    }
+  ]
+}

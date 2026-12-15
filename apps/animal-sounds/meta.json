@@ -1,0 +1,16 @@
+{
+  "name": "Animal Sounds",
+  "slug": "animal-sounds",
+  "order": 4,
+  "category": "Kid-Focused",
+  "tagline": "A calm, toddler-friendly animal discovery app — tap any animal to hear its spoken name, swipe to explore 20 animals.",
+  "summary": "A calm, distraction-free picture book made for toddlers. Swipe through 20 friendly animal illustrations on a dark background and tap any animal to see a gentle bounce and hear its spoken name. Zero ads, zero tracking, with built-in verified in-app updates.",
+  "platform": "android",
+  "releaseUrl": "https://github.com/imthor/apps/releases/tag/animal-sounds-v1.0.0",
+  "links": [
+    {
+      "label": "Privacy Policy",
+      "href": "./animal-sounds/privacy-policy.html"
+    }
+  ]
+}
