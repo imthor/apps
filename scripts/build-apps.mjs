@@ -250,7 +250,7 @@ const cardsHtml = appSummaries
     const slugEncoded = encodeURIComponent(app.slug);
     const iconHtml = app.hasIcon
       ? `<a class="icon-link" href="./${slugEncoded}/" aria-label="${escapeHtml(app.name)} details">
-            <img class="app-icon" src="./${slugEncoded}/icon.png" alt="${escapeHtml(app.name)} logo" width="60" height="60" decoding="async" />
+            <img class="app-icon" src="./${slugEncoded}/icon.png" alt="${escapeHtml(app.name)} logo" width="54" height="54" decoding="async" />
           </a>`
       : '';
     const categoryHtml = app.category
@@ -273,7 +273,7 @@ const cardsHtml = appSummaries
     ].join('\n            ');
 
     return `
-      <article class="card">
+      <article class="app-card">
         <div class="card-top">
           ${iconHtml}
           <div class="card-main">
@@ -288,7 +288,7 @@ const cardsHtml = appSummaries
           </div>
         </div>
         <div class="card-actions">
-          <a class="btn-download" href="${escapeHtml(app.apkUrl)}">${escapeHtml(app.ctaLabel)}</a>
+          <a class="btn-primary" href="${escapeHtml(app.apkUrl)}">${escapeHtml(app.ctaLabel)}</a>
           <div class="meta-links">
             ${extraLinks}
           </div>
@@ -298,8 +298,10 @@ const cardsHtml = appSummaries
   .join('\n');
 
 if (fs.existsSync(SITE_DIR)) {
+  const countLabel = `${appSummaries.length} ${appSummaries.length === 1 ? 'release' : 'releases'}`;
   copyDirRecursive(SITE_DIR, DIST_DIR, {
     __APP_CARDS__: cardsHtml,
+    __APP_COUNT__: escapeHtml(countLabel),
   });
 }
 

@@ -1,138 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-accent="building">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      let stored = null;
+      try {
+        const val = localStorage.getItem("theme");
+        if (val === "light" || val === "dark") stored = val;
+      } catch {}
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", stored ?? "light dark");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", stored ?? (systemDark ? "dark" : "light"));
+    })();
+  </script>
   <title>Word &amp; Prayer — Daily Scripture &amp; Devotional for Android</title>
   <meta name="description" content="Offline-first daily scripture readings, reflections, and prayers for Android in English, Hindi, and Malayalam, with a home-screen widget and daily reminders." />
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b0f19;
-      color: #f8fafc;
-      line-height: 1.6;
-    }
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 56px 24px 80px;
-    }
-    .back {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .back:hover { color: #e2e8f0; }
-    .hero {
-      margin-top: 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: #131a2a;
-      border: 1px solid #27344e;
-      object-fit: cover;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      letter-spacing: -0.02em;
-    }
-    .sub {
-      margin: 6px 0 0;
-      color: #94a3b8;
-      font-size: 16px;
-    }
-    .cta-box {
-      margin-top: 28px;
-      padding: 20px 22px;
-      border-radius: 16px;
-      background: #131a2a;
-      border: 1px solid #27344e;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 12px;
-      background: #6366f1;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .btn:hover { background: #4f46e5; }
-    .meta {
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    .links-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .links-row a {
-      color: #a5b4fc;
-      text-decoration: none;
-    }
-    .links-row a:hover { text-decoration: underline; }
-    .grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .feature {
-      padding: 16px;
-      border-radius: 14px;
-      background: #131a2a;
-      border: 1px solid #27344e;
-    }
-    .feature h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-    .feature p {
-      margin: 0;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-    .section {
-      margin-top: 28px;
-      padding: 20px 22px;
-      border-radius: 16px;
-      background: #131a2a;
-      border: 1px solid #27344e;
-    }
-    .section h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
-    .notes-list {
-      margin: 0;
-      padding-left: 18px;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-    .notes-list li { margin-bottom: 6px; }
-  </style>
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" />
+  <link rel="stylesheet" href="../theme.css" />
 </head>
 <body>
+  <a class="skip" href="#main-content">Skip to content</a>
+
   <div class="wrap">
-    <a class="back" href="../">&larr; All Apps</a>
-    <div class="hero">
-      <img class="icon" src="./icon.png" alt="Word &amp; Prayer logo" width="72" height="72" />
+    <header class="site-header">
+      <a class="brand" href="https://blog.justi.in/">
+        <small>Justin Thomas&rsquo;s</small>
+        The Octopus Mind
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../">Apps</a>
+          <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a href="https://github.com/imthor/apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-btn"
+          class="theme-toggle"
+          title="Switch color theme"
+          aria-label="Switch color theme"
+          aria-live="polite"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" class="wrap-narrow">
+    <a class="back-link" href="../">&larr; All Apps</a>
+
+    <div class="app-hero">
+      <img class="hero-icon" src="./icon.png" alt="Word &amp; Prayer logo" width="64" height="64" />
       <div>
         <h1>Word &amp; Prayer</h1>
         <p class="sub">Daily scripture readings, reflections, and prayers for Android.</p>
@@ -140,18 +73,18 @@
     </div>
 
     <div class="cta-box">
-      <a class="btn" href="__APK_URL__">__CTA_LABEL__</a>
-      <div class="meta">__VERSION_LABEL__ &middot; Released __PUBLISHED_DATE__</div>
+      <a class="btn-primary" href="__APK_URL__">__CTA_LABEL__</a>
+      <div class="cta-meta">__VERSION_LABEL__ &middot; Released __PUBLISHED_DATE__</div>
       <div class="links-row">
-        <a href="https://imthor.github.io/wnp/" target="_blank" rel="noopener noreferrer">App Website</a>
-        <a href="https://imthor.github.io/wnp/guide/" target="_blank" rel="noopener noreferrer">Install Guide</a>
-        <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release</a>
+        <a href="https://imthor.github.io/wnp/" target="_blank" rel="noopener noreferrer">App Website &#8599;</a>
+        <a href="https://imthor.github.io/wnp/guide/" target="_blank" rel="noopener noreferrer">Install Guide &#8599;</a>
+        <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release &#8599;</a>
         <a href="./v1/app.json">Release Manifest (JSON)</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
       </div>
     </div>
 
-    <div class="grid">
+    <div class="feature-grid">
       <div class="feature">
         <h3>Read, Reflect &amp; Pray</h3>
         <p>Daily Bible passages paired with a warm, plain-language reflection, a question to ponder, a closing prayer, and liturgical Today in the Church notes.</p>
@@ -170,10 +103,26 @@
       </div>
     </div>
 
-    <div class="section">
+    <section class="section-box">
       <h2>Latest Release Notes</h2>
       __RELEASE_NOTES__
-    </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <div class="footer-links">
+        <span>The Octopus Mind &middot; &copy; Justin Thomas</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="../">All Apps</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog &#8599;</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/imthor" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </footer>
   </div>
+
+  <script src="../theme.js"></script>
 </body>
 </html>
