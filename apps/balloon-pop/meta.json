@@ -1,6 +1,7 @@
 {
   "name": "Balloon Pop",
   "slug": "balloon-pop",
+  "order": 3,
   "category": "Kid-Focused",
   "tagline": "A calm, kid-focused pixel-art hot-air balloon popping game created for my kid — 100% offline with zero ads, tracking, or internet permission.",
   "summary": "Built for my kid as a gentle, distraction-free space to tap colorful pixel-art hot-air balloons across Day and Night skies. Supports multi-touch popping, tilt buoyancy, shake-to-wind gusts, and soft synthesized pop sounds with no ads, accounts, or network access.",

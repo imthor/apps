@@ -1,6 +1,7 @@
 {
   "name": "Word & Prayer",
   "slug": "word-and-prayer",
+  "order": 1,
   "category": "Devotional",
   "tagline": "Offline-first daily scripture readings, reflections, and prayers for Android in English, Hindi, and Malayalam.",
   "summary": "A calm, ad-free daily devotional app pairing Scripture readings with short reflections, a question to ponder, and a closing prayer. Includes an offline-ready 4×3 / 4×2 home-screen widget, daily reading reminders, Today in the Church cards, and in-app updates.",

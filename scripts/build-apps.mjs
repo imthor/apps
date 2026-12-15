@@ -226,6 +226,7 @@ for (const slug of slugs) {
 
   appSummaries.push({
     slug,
+    order: typeof meta.order === 'number' ? meta.order : Number.MAX_SAFE_INTEGER,
     name: meta.name,
     category: meta.category || '',
     tagline: meta.tagline || '',
@@ -240,6 +241,8 @@ for (const slug of slugs) {
     links: Array.isArray(meta.links) ? meta.links : [],
   });
 }
+
+appSummaries.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 
 // Build root hub page
 const cardsHtml = appSummaries
