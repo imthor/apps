@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Balloon Pop — Android</title>
+  <title>Balloon Pop — Kid-Focused Android Game</title>
+  <meta name="description" content="A calm, kid-focused pixel-art hot-air balloon popping game created for my kid. 100% offline with zero ads, analytics, or internet permission." />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,46 +15,176 @@
       line-height: 1.6;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 64px 24px 80px;
+      padding: 56px 24px 80px;
     }
+    .back {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back:hover { color: #e2e8f0; }
     .hero {
+      margin-top: 28px;
       display: flex;
       align-items: center;
       gap: 20px;
-      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
     .icon {
       width: 72px;
       height: 72px;
-      border-radius: 16px;
+      border-radius: 18px;
+      background: #131a2a;
       border: 1px solid #27344e;
+      object-fit: cover;
     }
-    h1 { margin: 0; font-size: 2rem; }
-    .sub { margin: 4px 0 0; color: #94a3b8; }
-    .card {
-      padding: 20px 24px;
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 6px 0 0;
+      color: #94a3b8;
+      font-size: 16px;
+    }
+    .cta-box {
+      margin-top: 28px;
+      padding: 20px 22px;
       border-radius: 16px;
       background: #131a2a;
       border: 1px solid #27344e;
-      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
     }
-    a { color: #a5b4fc; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: #6366f1;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { background: #4f46e5; }
+    .meta {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .links-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .links-row a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+    .links-row a:hover { text-decoration: underline; }
+    .story {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: #131a2a;
+      border: 1px solid #27344e;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .story p { margin: 0; }
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      padding: 16px;
+      border-radius: 14px;
+      background: #131a2a;
+      border: 1px solid #27344e;
+    }
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .section {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: #131a2a;
+      border: 1px solid #27344e;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .notes-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .notes-list li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <a class="back" href="../">&larr; All Apps</a>
     <div class="hero">
-      <img class="icon" src="./icon.png" alt="Balloon Pop icon" />
+      <img class="icon" src="./icon.png" alt="Balloon Pop logo" width="72" height="72" />
       <div>
         <h1>Balloon Pop</h1>
-        <p class="sub">Kid-friendly, zero-tracking pixel-art hot-air balloon popping game.</p>
+        <p class="sub">A calm, kid-focused pixel-art hot-air balloon popping game.</p>
       </div>
     </div>
-    <div class="card">
-      <p>100% offline. No ads, no analytics, no internet permission — just pop colorful hot-air balloons in Day or Night sky themes.</p>
-      <p><a href="./privacy-policy.html">Privacy Policy</a></p>
+
+    <div class="cta-box">
+      <a class="btn" href="__APK_URL__">__CTA_LABEL__</a>
+      <div class="meta">__VERSION_LABEL__ &middot; Released __PUBLISHED_DATE__</div>
+      <div class="links-row">
+        <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release</a>
+        <a href="./v1/app.json">Release Manifest (JSON)</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <p><strong>Created for my kid</strong> as a simple, joyful space to pop colorful pixel-art hot-air balloons without timers, ads, menus, or distractions. Tap balloons to pop them, tilt the phone to steer buoyancy, or give a gentle shake for a gust of wind.</p>
+    </div>
+
+    <div class="grid">
+      <div class="feature">
+        <h3>Kid-Safe &amp; 100% Offline</h3>
+        <p>Zero ads, zero analytics, zero accounts, and no internet permissions &mdash; even <code>INTERNET</code> and <code>AD_ID</code> are explicitly blocked.</p>
+      </div>
+      <div class="feature">
+        <h3>Day &amp; Night Pixel Skies</h3>
+        <p>Switch between a bright blue Day sky with pixel clouds and a deep navy Night sky with a crescent moon and twinkling stars.</p>
+      </div>
+      <div class="feature">
+        <h3>Tilt Buoyancy &amp; Wind Gusts</h3>
+        <p>Uses on-device motion sensors so balloons float naturally opposite gravity and sway with directional shake-to-wind gusts.</p>
+      </div>
+      <div class="feature">
+        <h3>Multi-Touch &amp; Gentle Pops</h3>
+        <p>Built for little hands with multi-touch popping, soft synthesized pop sounds, and special chain-popping bomb-in-basket balloons.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Latest Release Notes</h2>
+      __RELEASE_NOTES__
     </div>
   </div>
 </body>

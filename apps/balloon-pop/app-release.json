@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minSupportedVersionCode": 1,
+  "publishedAt": "2026-12-15T17:50:35Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/balloon-pop-v1.0.0/balloon-pop-v1.0.0.apk",
+  "sizeBytes": 10260653,
+  "sha256": "3eb959d31af9d70bef0c6d2754200504b1e6be27aabd10f8417915d1d267cfee",
+  "releaseNotes": [
+    "Initial Android v1.0.0 release of Balloon Pop — a calm, kid-focused pixel-art hot-air balloon popping game.",
+    "Day and Night sky themes, multi-touch popping, gentle synthesized pop sounds, tilt buoyancy, and shake-to-wind gusts.",
+    "100% offline with zero ads, analytics, accounts, or network permissions."
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "versionCode": 1,
+      "notes": [
+        "Initial Android v1.0.0 release of Balloon Pop — a calm, kid-focused pixel-art hot-air balloon popping game.",
+        "Day and Night sky themes, multi-touch popping, gentle synthesized pop sounds, tilt buoyancy, and shake-to-wind gusts.",
+        "100% offline with zero ads, analytics, accounts, or network permissions."
+      ]
+    }
+  ]
+}

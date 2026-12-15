@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Word &amp; Prayer — Android</title>
+  <title>Word &amp; Prayer — Daily Scripture &amp; Devotional for Android</title>
+  <meta name="description" content="Offline-first daily scripture readings, reflections, and prayers for Android in English, Hindi, and Malayalam, with a home-screen widget and daily reminders." />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,46 +15,164 @@
       line-height: 1.6;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 64px 24px 80px;
+      padding: 56px 24px 80px;
     }
+    .back {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back:hover { color: #e2e8f0; }
     .hero {
+      margin-top: 28px;
       display: flex;
       align-items: center;
       gap: 20px;
-      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
     .icon {
       width: 72px;
       height: 72px;
-      border-radius: 16px;
+      border-radius: 18px;
+      background: #131a2a;
       border: 1px solid #27344e;
+      object-fit: cover;
     }
-    h1 { margin: 0; font-size: 2rem; }
-    .sub { margin: 4px 0 0; color: #94a3b8; }
-    .card {
-      padding: 20px 24px;
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 6px 0 0;
+      color: #94a3b8;
+      font-size: 16px;
+    }
+    .cta-box {
+      margin-top: 28px;
+      padding: 20px 22px;
       border-radius: 16px;
       background: #131a2a;
       border: 1px solid #27344e;
-      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
     }
-    a { color: #a5b4fc; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: #6366f1;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { background: #4f46e5; }
+    .meta {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .links-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .links-row a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+    .links-row a:hover { text-decoration: underline; }
+    .grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      padding: 16px;
+      border-radius: 14px;
+      background: #131a2a;
+      border: 1px solid #27344e;
+    }
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .section {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: #131a2a;
+      border: 1px solid #27344e;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .notes-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .notes-list li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <a class="back" href="../">&larr; All Apps</a>
     <div class="hero">
-      <img class="icon" src="./icon.png" alt="Word &amp; Prayer icon" />
+      <img class="icon" src="./icon.png" alt="Word &amp; Prayer logo" width="72" height="72" />
       <div>
         <h1>Word &amp; Prayer</h1>
-        <p class="sub">Daily scripture readings, reflections, and prayer prompts for Android.</p>
+        <p class="sub">Daily scripture readings, reflections, and prayers for Android.</p>
       </div>
     </div>
-    <div class="card">
-      <p>Read daily scripture passages, reflect with guided questions and prayers, customize reading reminders, and keep today&rsquo;s devotional on your home screen widget.</p>
-      <p><a href="./privacy-policy.html">Privacy Policy</a></p>
+
+    <div class="cta-box">
+      <a class="btn" href="__APK_URL__">__CTA_LABEL__</a>
+      <div class="meta">__VERSION_LABEL__ &middot; Released __PUBLISHED_DATE__</div>
+      <div class="links-row">
+        <a href="https://imthor.github.io/wnp/" target="_blank" rel="noopener noreferrer">App Website</a>
+        <a href="https://imthor.github.io/wnp/guide/" target="_blank" rel="noopener noreferrer">Install Guide</a>
+        <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release</a>
+        <a href="./v1/app.json">Release Manifest (JSON)</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="feature">
+        <h3>Read, Reflect &amp; Pray</h3>
+        <p>Daily Bible passages paired with a warm, plain-language reflection, a question to ponder, a closing prayer, and liturgical Today in the Church notes.</p>
+      </div>
+      <div class="feature">
+        <h3>English, Hindi &amp; Malayalam</h3>
+        <p>Switch reading languages anytime in Settings. Downloads and caches monthly content packs offline with no sign-in or ads.</p>
+      </div>
+      <div class="feature">
+        <h3>Home-Screen Widget</h3>
+        <p>Resizable 4&times;3 and 4&times;2 Android widget showing today&rsquo;s title, Gospel reading, and reflection question with quick Read, Reflect, and Pray buttons.</p>
+      </div>
+      <div class="feature">
+        <h3>Reminders &amp; Easy Sharing</h3>
+        <p>Optional daily reading notifications with today&rsquo;s title and Gospel reference, swipe navigation between sections, and one-tap passage sharing.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Latest Release Notes</h2>
+      __RELEASE_NOTES__
     </div>
   </div>
 </body>

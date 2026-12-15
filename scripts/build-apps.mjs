@@ -25,6 +25,17 @@ function formatSizeMb(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function formatDate(isoString) {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return isoString;
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -33,7 +44,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function validateReleaseManifest(slug, raw, filePath) {
+function validateReleaseManifest(slug, raw, filePath, releaseRepo = null) {
   if (!isObject(raw)) fail(`${filePath}: root must be an object`);
   if (raw.schemaVersion !== SCHEMA_VERSION) {
     fail(`${filePath}: schemaVersion must be ${SCHEMA_VERSION}`);
@@ -50,7 +61,17 @@ function validateReleaseManifest(slug, raw, filePath) {
   if (typeof raw.publishedAt !== 'string' || !raw.publishedAt.trim()) {
     fail(`${filePath}: publishedAt must be an ISO timestamp string`);
   }
-  const expectedPrefix = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/download/${slug}-`;
+
+  let expectedPrefix;
+  if (releaseRepo) {
+    if (typeof releaseRepo !== 'string' || !releaseRepo.startsWith(`${REPO_OWNER}/`)) {
+      fail(`${filePath}: releaseRepo must belong to ${REPO_OWNER}/`);
+    }
+    expectedPrefix = `https://github.com/${releaseRepo}/releases/download/`;
+  } else {
+    expectedPrefix = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/download/${slug}-`;
+  }
+
   if (typeof raw.apkUrl !== 'string' || !raw.apkUrl.startsWith(expectedPrefix)) {
     fail(`${filePath}: apkUrl must start with ${expectedPrefix}`);
   }
@@ -127,6 +148,16 @@ function copyDirRecursive(src, dest, replacements = null) {
   }
 }
 
+function renderReleaseNotesHtml(release) {
+  if (!release || !release.releaseNotes || release.releaseNotes.length === 0) {
+    return '';
+  }
+  const items = release.releaseNotes
+    .map((note) => `        <li>${escapeHtml(note)}</li>`)
+    .join('\n');
+  return `<ul class="notes-list">\n${items}\n      </ul>`;
+}
+
 // Clean dist
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
@@ -158,7 +189,7 @@ for (const slug of slugs) {
   let release = null;
   if (fs.existsSync(releasePath)) {
     const raw = JSON.parse(fs.readFileSync(releasePath, 'utf8'));
-    release = validateReleaseManifest(slug, raw, releasePath);
+    release = validateReleaseManifest(slug, raw, releasePath, meta.releaseRepo || null);
     const v1Dir = path.join(DIST_DIR, slug, 'v1');
     fs.mkdirSync(v1Dir, { recursive: true });
     fs.writeFileSync(path.join(v1Dir, 'app.json'), JSON.stringify(release, null, 2) + '\n', 'utf8');
@@ -168,10 +199,17 @@ for (const slug of slugs) {
   }
 
   const apkUrl = release ? release.apkUrl : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`;
+  const releaseUrl =
+    meta.releaseUrl ||
+    (release
+      ? `https://github.com/${meta.releaseRepo || `${REPO_OWNER}/${REPO_NAME}`}/releases`
+      : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`);
   const versionLabel = release
     ? `v${release.version} · Android APK · ${formatSizeMb(release.sizeBytes)}`
     : 'Coming soon · Android APK';
   const ctaLabel = release ? `Download v${release.version} (APK)` : 'View Releases on GitHub';
+  const publishedDate = release ? formatDate(release.publishedAt) : '';
+  const hasIcon = fs.existsSync(path.join(appDir, 'site', 'icon.png'));
 
   const appSiteDir = path.join(appDir, 'site');
   if (fs.existsSync(appSiteDir)) {
@@ -179,30 +217,81 @@ for (const slug of slugs) {
       __APK_URL__: escapeHtml(apkUrl),
       __VERSION_LABEL__: escapeHtml(versionLabel),
       __CTA_LABEL__: escapeHtml(ctaLabel),
+      __RELEASE_URL__: escapeHtml(releaseUrl),
+      __PUBLISHED_DATE__: escapeHtml(publishedDate),
+      __SHA256__: escapeHtml(release ? release.sha256 : ''),
+      __RELEASE_NOTES__: renderReleaseNotesHtml(release),
     });
   }
 
   appSummaries.push({
     slug,
     name: meta.name,
+    category: meta.category || '',
     tagline: meta.tagline || '',
+    summary: meta.summary || meta.tagline || '',
     versionLabel,
+    ctaLabel,
+    apkUrl,
+    releaseUrl,
+    publishedDate,
+    hasIcon,
     hasRelease: Boolean(release),
+    links: Array.isArray(meta.links) ? meta.links : [],
   });
 }
 
 // Build root hub page
 const cardsHtml = appSummaries
-  .map(
-    (app) => `
-      <a class="card" href="./${encodeURIComponent(app.slug)}/">
-        <div class="card-head">
-          <h2>${escapeHtml(app.name)}</h2>
-          <span class="badge">${escapeHtml(app.versionLabel)}</span>
+  .map((app) => {
+    const slugEncoded = encodeURIComponent(app.slug);
+    const iconHtml = app.hasIcon
+      ? `<a class="icon-link" href="./${slugEncoded}/" aria-label="${escapeHtml(app.name)} details">
+            <img class="app-icon" src="./${slugEncoded}/icon.png" alt="${escapeHtml(app.name)} logo" width="60" height="60" decoding="async" />
+          </a>`
+      : '';
+    const categoryHtml = app.category
+      ? `<span class="pill">${escapeHtml(app.category)}</span>`
+      : '';
+    const badgeClass = app.hasRelease ? 'badge badge-live' : 'badge';
+
+    const extraLinks = [
+      `<a class="link-chip" href="./${slugEncoded}/">App Page</a>`,
+      ...(app.hasRelease
+        ? [
+            `<a class="link-chip" href="${escapeHtml(app.releaseUrl)}" target="_blank" rel="noopener noreferrer">GitHub Release</a>`,
+            `<a class="link-chip" href="./${slugEncoded}/v1/app.json">v1/app.json</a>`,
+          ]
+        : []),
+      ...app.links.map((link) => {
+        const attrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="link-chip" href="${escapeHtml(link.href)}"${attrs}>${escapeHtml(link.label)}</a>`;
+      }),
+    ].join('\n            ');
+
+    return `
+      <article class="card">
+        <div class="card-top">
+          ${iconHtml}
+          <div class="card-main">
+            <div class="card-head">
+              <div class="title-group">
+                <h2><a href="./${slugEncoded}/">${escapeHtml(app.name)}</a></h2>
+                ${categoryHtml}
+              </div>
+              <span class="${badgeClass}">${escapeHtml(app.versionLabel)}</span>
+            </div>
+            <p class="summary">${escapeHtml(app.summary)}</p>
+          </div>
         </div>
-        <p>${escapeHtml(app.tagline)}</p>
-      </a>`,
-  )
+        <div class="card-actions">
+          <a class="btn-download" href="${escapeHtml(app.apkUrl)}">${escapeHtml(app.ctaLabel)}</a>
+          <div class="meta-links">
+            ${extraLinks}
+          </div>
+        </div>
+      </article>`;
+  })
   .join('\n');
 
 if (fs.existsSync(SITE_DIR)) {
