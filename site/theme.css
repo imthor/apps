@@ -47,6 +47,64 @@
   --btn-ink-light: #faf3e6;
   --btn-ink-dark: #191310;
 
+  /* Holographic card tokens (vgpu.sh foil mechanics tuned to The Octopus Mind palette) */
+  --holo-bg-top-light: #faf2e3;
+  --holo-bg-bottom-light: #f2e6d3;
+  --holo-border-light: rgba(169, 142, 117, 0.45);
+  --holo-shadow-light: 0 1px 0 rgba(255, 250, 238, 0.78) inset, 0 10px 24px -18px rgba(60, 36, 25, 0.22);
+  --holo-shadow-hover-light: 0 1px 0 rgba(255, 250, 238, 0.92) inset, 0 18px 34px -18px rgba(60, 36, 25, 0.30);
+  --holo-pearl-1-light: rgba(196, 102, 76, 0.16);
+  --holo-pearl-2-light: rgba(208, 152, 92, 0.17);
+  --holo-pearl-3-light: rgba(186, 126, 138, 0.15);
+  --holo-pearl-4-light: rgba(214, 178, 128, 0.16);
+  --holo-glint-light: rgba(255, 250, 238, 0.34);
+  --holo-glint-peak-light: rgba(255, 252, 245, 0.82);
+  --holo-dot-light: rgba(102, 82, 71, 0.18);
+  --holo-rim-peak-light: rgba(138, 48, 35, 0.68);
+  --holo-rim-pearl-light: rgba(182, 118, 72, 0.44);
+  --holo-foil-opacity-light: 0.95;
+  --holo-foil-blend-light: normal;
+  --holo-contours-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%237a5e4a' stroke-width='0.85'%3E%3Cpath opacity='.17' d='M0 12C40 2 80 2 120 12S200 22 240 12M0 36C40 24 80 24 120 36S200 48 240 36M0 60C40 48 80 48 120 60S200 72 240 60M0 84C40 74 80 74 120 84S200 94 240 84M0 108C40 96 80 96 120 108S200 120 240 108M0 132C40 120 80 120 120 132S200 144 240 132M0 156C40 146 80 146 120 156S200 166 240 156M0 180C40 168 80 168 120 180S200 192 240 180M0 204C40 192 80 192 120 204S200 216 240 204M0 228C40 218 80 218 120 228S200 238 240 228'/%3E%3Cpath opacity='.10' d='M0 24C45 14 75 16 120 24S195 34 240 24M0 48C45 38 75 40 120 48S195 58 240 48M0 72C45 62 75 64 120 72S195 82 240 72M0 96C45 86 75 88 120 96S195 106 240 96M0 120C45 110 75 112 120 120S195 130 240 120M0 144C45 134 75 136 120 144S195 154 240 144M0 168C45 158 75 160 120 168S195 178 240 168M0 192C45 182 75 184 120 192S195 202 240 192M0 216C45 206 75 208 120 216S195 226 240 216'/%3E%3C/g%3E%3C/svg%3E");
+
+  --holo-bg-top-dark: #271e19;
+  --holo-bg-bottom-dark: #1d1612;
+  --holo-border-dark: rgba(185, 166, 151, 0.22);
+  --holo-shadow-dark: 0 1px 0 rgba(243, 232, 216, 0.05) inset, 0 14px 30px -18px rgba(10, 6, 4, 0.72);
+  --holo-shadow-hover-dark: 0 1px 0 rgba(243, 232, 216, 0.10) inset, 0 22px 42px -18px rgba(10, 6, 4, 0.85);
+  --holo-pearl-1-dark: rgba(240, 149, 108, 0.25);
+  --holo-pearl-2-dark: rgba(242, 168, 174, 0.22);
+  --holo-pearl-3-dark: rgba(246, 214, 168, 0.22);
+  --holo-pearl-4-dark: rgba(208, 162, 142, 0.22);
+  --holo-glint-dark: rgba(250, 238, 220, 0.12);
+  --holo-glint-peak-dark: rgba(255, 245, 230, 0.34);
+  --holo-dot-dark: rgba(243, 232, 216, 0.22);
+  --holo-rim-peak-dark: rgba(248, 224, 196, 0.86);
+  --holo-rim-pearl-dark: rgba(240, 149, 108, 0.48);
+  --holo-foil-opacity-dark: 1;
+  --holo-foil-blend-dark: screen;
+  --holo-contours-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23e6d4bf' stroke-width='0.85'%3E%3Cpath opacity='.22' d='M0 12C40 2 80 2 120 12S200 22 240 12M0 36C40 24 80 24 120 36S200 48 240 36M0 60C40 48 80 48 120 60S200 72 240 60M0 84C40 74 80 74 120 84S200 94 240 84M0 108C40 96 80 96 120 108S200 120 240 108M0 132C40 120 80 120 120 132S200 144 240 132M0 156C40 146 80 146 120 156S200 166 240 156M0 180C40 168 80 168 120 180S200 192 240 180M0 204C40 192 80 192 120 204S200 216 240 204M0 228C40 218 80 218 120 228S200 238 240 228'/%3E%3Cpath opacity='.12' d='M0 24C45 14 75 16 120 24S195 34 240 24M0 48C45 38 75 40 120 48S195 58 240 48M0 72C45 62 75 64 120 72S195 82 240 72M0 96C45 86 75 88 120 96S195 106 240 96M0 120C45 110 75 112 120 120S195 130 240 120M0 144C45 134 75 136 120 144S195 154 240 144M0 168C45 158 75 160 120 168S195 178 240 168M0 192C45 182 75 184 120 192S195 202 240 192M0 216C45 206 75 208 120 216S195 226 240 216'/%3E%3C/g%3E%3C/svg%3E");
+
+  --holo-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+
+  /* Resolved holographic tokens (light default) */
+  --holo-bg-top: var(--holo-bg-top-light);
+  --holo-bg-bottom: var(--holo-bg-bottom-light);
+  --holo-border: var(--holo-border-light);
+  --holo-shadow: var(--holo-shadow-light);
+  --holo-shadow-hover: var(--holo-shadow-hover-light);
+  --holo-pearl-1: var(--holo-pearl-1-light);
+  --holo-pearl-2: var(--holo-pearl-2-light);
+  --holo-pearl-3: var(--holo-pearl-3-light);
+  --holo-pearl-4: var(--holo-pearl-4-light);
+  --holo-glint: var(--holo-glint-light);
+  --holo-glint-peak: var(--holo-glint-peak-light);
+  --holo-dot: var(--holo-dot-light);
+  --holo-rim-peak: var(--holo-rim-peak-light);
+  --holo-rim-pearl: var(--holo-rim-pearl-light);
+  --holo-foil-opacity: var(--holo-foil-opacity-light);
+  --holo-foil-blend: var(--holo-foil-blend-light);
+  --holo-contours: var(--holo-contours-light);
+
   /* Resolved tokens (light default) */
   --paper: var(--paper-light);
   --paper-glow: var(--paper-glow-light);
@@ -82,6 +140,23 @@
     --accent-thinking: var(--accent-thinking-dark);
     --accent-living: var(--accent-living-dark);
     --accent-exploring: var(--accent-exploring-dark);
+    --holo-bg-top: var(--holo-bg-top-dark);
+    --holo-bg-bottom: var(--holo-bg-bottom-dark);
+    --holo-border: var(--holo-border-dark);
+    --holo-shadow: var(--holo-shadow-dark);
+    --holo-shadow-hover: var(--holo-shadow-hover-dark);
+    --holo-pearl-1: var(--holo-pearl-1-dark);
+    --holo-pearl-2: var(--holo-pearl-2-dark);
+    --holo-pearl-3: var(--holo-pearl-3-dark);
+    --holo-pearl-4: var(--holo-pearl-4-dark);
+    --holo-glint: var(--holo-glint-dark);
+    --holo-glint-peak: var(--holo-glint-peak-dark);
+    --holo-dot: var(--holo-dot-dark);
+    --holo-rim-peak: var(--holo-rim-peak-dark);
+    --holo-rim-pearl: var(--holo-rim-pearl-dark);
+    --holo-foil-opacity: var(--holo-foil-opacity-dark);
+    --holo-foil-blend: var(--holo-foil-blend-dark);
+    --holo-contours: var(--holo-contours-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -126,6 +201,23 @@ html[data-theme="light"] {
   --accent-thinking: var(--accent-thinking-light);
   --accent-living: var(--accent-living-light);
   --accent-exploring: var(--accent-exploring-light);
+  --holo-bg-top: var(--holo-bg-top-light);
+  --holo-bg-bottom: var(--holo-bg-bottom-light);
+  --holo-border: var(--holo-border-light);
+  --holo-shadow: var(--holo-shadow-light);
+  --holo-shadow-hover: var(--holo-shadow-hover-light);
+  --holo-pearl-1: var(--holo-pearl-1-light);
+  --holo-pearl-2: var(--holo-pearl-2-light);
+  --holo-pearl-3: var(--holo-pearl-3-light);
+  --holo-pearl-4: var(--holo-pearl-4-light);
+  --holo-glint: var(--holo-glint-light);
+  --holo-glint-peak: var(--holo-glint-peak-light);
+  --holo-dot: var(--holo-dot-light);
+  --holo-rim-peak: var(--holo-rim-peak-light);
+  --holo-rim-pearl: var(--holo-rim-pearl-light);
+  --holo-foil-opacity: var(--holo-foil-opacity-light);
+  --holo-foil-blend: var(--holo-foil-blend-light);
+  --holo-contours: var(--holo-contours-light);
 }
 
 html[data-theme="dark"] {
@@ -144,6 +236,23 @@ html[data-theme="dark"] {
   --accent-thinking: var(--accent-thinking-dark);
   --accent-living: var(--accent-living-dark);
   --accent-exploring: var(--accent-exploring-dark);
+  --holo-bg-top: var(--holo-bg-top-dark);
+  --holo-bg-bottom: var(--holo-bg-bottom-dark);
+  --holo-border: var(--holo-border-dark);
+  --holo-shadow: var(--holo-shadow-dark);
+  --holo-shadow-hover: var(--holo-shadow-hover-dark);
+  --holo-pearl-1: var(--holo-pearl-1-dark);
+  --holo-pearl-2: var(--holo-pearl-2-dark);
+  --holo-pearl-3: var(--holo-pearl-3-dark);
+  --holo-pearl-4: var(--holo-pearl-4-dark);
+  --holo-glint: var(--holo-glint-dark);
+  --holo-glint-peak: var(--holo-glint-peak-dark);
+  --holo-dot: var(--holo-dot-dark);
+  --holo-rim-peak: var(--holo-rim-peak-dark);
+  --holo-rim-pearl: var(--holo-rim-pearl-dark);
+  --holo-foil-opacity: var(--holo-foil-opacity-dark);
+  --holo-foil-blend: var(--holo-foil-blend-dark);
+  --holo-contours: var(--holo-contours-dark);
 }
 
 /* Section accent overrides */
@@ -547,13 +656,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .app-card {
   padding: 18px 20px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
-  transition: border-color 0.18s ease;
-}
-
-.app-card:hover {
-  border-color: var(--accent);
 }
 
 .card-top {
@@ -784,8 +886,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   margin-top: 22px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -849,8 +949,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .feature {
   padding: 16px 18px;
   border-radius: 13px;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
 }
 
 .feature h3 {
@@ -873,8 +971,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   margin-top: 22px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
 }
 
 .section-box h2 {
@@ -919,9 +1015,178 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .policy-card {
   padding: 18px 20px;
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
   margin-bottom: 14px;
+}
+
+/* ===== Holographic Card Surface (vgpu.sh/examples/holographic-card inspired) ===== */
+.app-card,
+.cta-box,
+.feature,
+.section-box,
+.policy-card {
+  --holo-x: 50%;
+  --holo-y: 50%;
+  --holo-hover: 0;
+  --holo-rx: 0deg;
+  --holo-ry: 0deg;
+  --holo-angle: 128deg;
+  --holo-bg-x: 50%;
+  --holo-bg-y: 50%;
+  --holo-spot: 380px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--holo-bg-bottom);
+  background-image:
+    var(--holo-grain),
+    linear-gradient(180deg, var(--holo-bg-top) 0%, var(--holo-bg-bottom) 100%);
+  background-size: 160px 160px, 100% 100%;
+  border: 1px solid var(--holo-border);
+  box-shadow: var(--holo-shadow);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.feature {
+  --holo-spot: 280px;
+}
+
+.app-card > *,
+.cta-box > *,
+.feature > *,
+.section-box > *,
+.policy-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-card,
+  .cta-box,
+  .feature,
+  .section-box,
+  .policy-card {
+    transform: perspective(1000px) rotateX(var(--holo-ry)) rotateY(var(--holo-rx));
+    transform-style: preserve-3d;
+  }
+
+  .app-card[data-holo-active="true"],
+  .cta-box[data-holo-active="true"],
+  .feature[data-holo-active="true"],
+  .section-box[data-holo-active="true"],
+  .policy-card[data-holo-active="true"] {
+    will-change: transform;
+  }
+}
+
+/* Foil engraving, microdots, sweeping silver glint, and pearlescent diffraction wash */
+.app-card::before,
+.cta-box::before,
+.feature::before,
+.section-box::before,
+.policy-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(var(--holo-hover) * var(--holo-foil-opacity));
+  mix-blend-mode: var(--holo-foil-blend);
+  background-image:
+    var(--holo-contours),
+    radial-gradient(circle, var(--holo-dot) 0.75px, transparent 0.75px),
+    linear-gradient(
+      var(--holo-angle),
+      transparent 39%,
+      var(--holo-glint) 48%,
+      var(--holo-glint-peak) 50%,
+      var(--holo-glint) 52%,
+      transparent 61%
+    ),
+    linear-gradient(
+      calc(var(--holo-angle) + 22deg),
+      var(--holo-pearl-1) 0%,
+      var(--holo-pearl-2) 28%,
+      var(--holo-pearl-3) 54%,
+      var(--holo-pearl-4) 78%,
+      var(--holo-pearl-1) 100%
+    );
+  background-size:
+    240px 240px,
+    18px 18px,
+    240% 240%,
+    240% 240%;
+  background-position:
+    calc(var(--holo-bg-x) * 0.14) calc(var(--holo-bg-y) * 0.14),
+    0 0,
+    var(--holo-bg-x) var(--holo-bg-y),
+    var(--holo-bg-x) var(--holo-bg-y);
+  -webkit-mask-image: radial-gradient(
+    circle var(--holo-spot) at var(--holo-x) var(--holo-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.58) 38%,
+    rgba(0, 0, 0, 0.14) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--holo-spot) at var(--holo-x) var(--holo-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.58) 38%,
+    rgba(0, 0, 0, 0.14) 68%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Iridescent hairline rim light catching the grazing pointer */
+.app-card::after,
+.cta-box::after,
+.feature::after,
+.section-box::after,
+.policy-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--holo-hover);
+  background: radial-gradient(
+    circle 260px at var(--holo-x) var(--holo-y),
+    var(--holo-rim-peak) 0%,
+    var(--holo-rim-pearl) 40%,
+    transparent 76%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.app-card:hover,
+.cta-box:hover,
+.feature:hover,
+.section-box:hover,
+.policy-card:hover {
+  box-shadow: var(--holo-shadow-hover);
+}
+
+/* Fallback hover reveal when JavaScript is unavailable */
+.app-card:not([data-holo-ready]):hover,
+.cta-box:not([data-holo-ready]):hover,
+.feature:not([data-holo-ready]):hover,
+.section-box:not([data-holo-ready]):hover,
+.policy-card:not([data-holo-ready]):hover {
+  --holo-hover: 0.72;
 }
 
 .policy-card h2 {
