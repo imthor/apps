@@ -1,17 +1,31 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.2",
-  "versionCode": 13,
+  "version": "0.5.4",
+  "versionCode": 15,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-08T18:02:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.2/word-and-prayer-v0.5.2.apk",
-  "sizeBytes": 18655846,
-  "sha256": "36b16d8f5da46ddcbdaf0efb88b59b129050ea851ad77d667d22e4a3a3f31079",
+  "publishedAt": "2026-12-22T10:48:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.4/word-and-prayer-v0.5.4.apk",
+  "sizeBytes": 18656250,
+  "sha256": "ed2a17e2e797e0c9efa3fe0714c830bd59051e907a68c17555b72081f44e8458",
   "releaseNotes": [
-    "Added an optional Today in the Church card below Prayer on Sundays, Solemnities, Feasts, and Memorials.",
-    "Simplified future daily reflections into warm, plain, read-aloud Good News style across English, Hindi, and Malayalam."
+    "Fixed the liturgical reading order so Responsorial Psalm appears between Reading I and Reading II (Today in the Church → Reading I → Psalm → Reading II → Gospel → Reflection → Prayer)."
   ],
   "changelog": [
+    {
+      "version": "0.5.4",
+      "versionCode": 15,
+      "notes": [
+        "Fixed the liturgical reading order so Responsorial Psalm appears between Reading I and Reading II (Today in the Church → Reading I → Psalm → Reading II → Gospel → Reflection → Prayer)."
+      ]
+    },
+    {
+      "version": "0.5.3",
+      "versionCode": 14,
+      "notes": [
+        "Reordered daily readings and reader flow into liturgical order and added a dedicated Reflection card between Gospel and Prayer.",
+        "Simplified the top highlighted card while keeping it as a quick shortcut to today's Reflection."
+      ]
+    },
     {
       "version": "0.5.2",
       "versionCode": 13,
