@@ -1,0 +1,15 @@
+{
+  "name": "QuotaBar",
+  "slug": "quotabar",
+  "category": "Productivity",
+  "tagline": "Private quota tracking and local reset alerts.",
+  "summary": "Private Android dashboard for AI coding tool quotas across your computers over Tailscale Serve, with reset countdowns, local Android alarms, home-screen widget, cooking activity heatmaps, and SHA-256 verified in-app updates.",
+  "platform": "android",
+  "releaseUrl": "https://github.com/imthor/apps/releases/tag/quotabar-v0.1.0",
+  "links": [
+    {
+      "label": "Privacy Policy",
+      "href": "./quotabar/privacy-policy.html"
+    }
+  ]
+}

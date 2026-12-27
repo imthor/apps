@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-accent="building">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      let stored = null;
+      try {
+        const val = localStorage.getItem("theme");
+        if (val === "light" || val === "dark") stored = val;
+      } catch {}
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", stored ?? "light dark");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", stored ?? (systemDark ? "dark" : "light"));
+    })();
+  </script>
+  <title>QuotaBar — Private AI Quota &amp; Reset Tracker</title>
+  <meta name="description" content="Private Android dashboard for AI coding tool quotas, reset countdowns, local reset alarms, cooking activity heatmaps, and verified in-app updates." />
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png" />
+  <link rel="preload" href="../fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/dm-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts/fonts.css" />
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="https://blog.justi.in/">
+        <small>Justin Thomas&rsquo;s</small>
+        The Octopus Mind
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../">Apps</a>
+          <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a href="https://github.com/imthor/apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-btn"
+          class="theme-toggle"
+          title="Switch color theme"
+          aria-label="Switch color theme"
+          aria-live="polite"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" class="wrap-narrow">
+    <a class="back-link" href="../">&larr; All Apps</a>
+
+    <div class="app-hero">
+      <img class="hero-icon" src="./icon.png" alt="QuotaBar logo" width="64" height="64" />
+      <div>
+        <h1>QuotaBar</h1>
+        <p class="sub">Private quota tracking, reset countdowns, and local reset reminders.</p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div class="cta-row">
+        <a class="btn-primary" href="__APK_URL__">__CTA_LABEL__</a>
+        __PLAY_STORE_BADGE__
+      </div>
+      <div class="cta-meta">__VERSION_LABEL__ &middot; Android 12+ &middot; ARM64 &middot; Released __PUBLISHED_DATE__</div>
+      <div class="links-row">
+        <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release &#8599;</a>
+        <a href="./v1/app.json">Release Manifest (JSON)</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <p><strong>Your usage stays on your own devices.</strong> Connect one or more private Rust collectors over Tailscale Serve to see which coding tools are ready, track reset windows, review cooking activity, and schedule local Android reset alerts &mdash; or explore built-in sample data first.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Unified Quota Windows</h3>
+        <p>Combines 5-hour and weekly quota windows across your computers without summing percentages or sending data to third-party servers.</p>
+      </div>
+      <div class="feature">
+        <h3>Local Reset Alarms &amp; Widget</h3>
+        <p>Schedule per-window local Android alarms that survive reboots, plus a home-screen widget showing live countdowns to your next reset.</p>
+      </div>
+      <div class="feature">
+        <h3>Cooking Activity &amp; Offline Cache</h3>
+        <p>Tracks completed runs with heatmaps and streaks, and keeps your latest snapshots readable offline.</p>
+      </div>
+      <div class="feature">
+        <h3>Private &amp; Self-Updating</h3>
+        <p>Zero ads, zero analytics, <code>AD_ID</code> blocked, and built-in SHA-256 + signing-certificate verified in-app updates.</p>
+      </div>
+    </div>
+
+    <section class="section-box">
+      <h2>Latest Release Notes</h2>
+      __RELEASE_NOTES__
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <div class="footer-links">
+        <span>The Octopus Mind &middot; &copy; Justin Thomas</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="../">All Apps</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://blog.justi.in/" target="_blank" rel="noopener noreferrer">Blog &#8599;</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/imthor" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../theme.js"></script>
+</body>
+</html>
