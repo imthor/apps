@@ -4,7 +4,7 @@
   "order": 2,
   "category": "CLI · Rust",
   "platform": "cli",
-  "versionLabel": "v0.1.9 · crates.io",
+  "versionLabel": "v0.1.10 · crates.io",
   "ctaLabel": "View on crates.io",
   "ctaUrl": "https://crates.io/crates/quotabar",
   "installCommand": "cargo binstall quotabar",
