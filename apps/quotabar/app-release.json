@@ -1,18 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0",
-  "versionCode": 1,
+  "version": "0.2.0",
+  "versionCode": 2,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-27T02:56:49.116Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.1.0/quotabar-v0.1.0.apk",
-  "sizeBytes": 16390148,
-  "sha256": "e4def4a4027dad018d5188cfa7ec85321b76cac3fcb647ecb83fb174468eb7e2",
+  "publishedAt": "2026-12-28T18:33:43.286Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.2.0/quotabar-v0.2.0.apk",
+  "sizeBytes": 16380437,
+  "sha256": "e4be56aa8a7b135cd9b8a424935b9727cf1612dd4171e44425d60e4a0af21284",
   "releaseNotes": [
-    "Initial QuotaBar Android release (ARM64, Android 12+).",
-    "Unified Codex & Antigravity quota windows across your computers over private Tailscale Serve.",
-    "QR code pairing via `quotabar pair`, local reset alarms, home-screen widget, cooking activity heatmaps, and SHA-256 verified in-app updates."
+    "New Quotas, Activity and Devices screens that match the web dashboard.",
+    "Quota left is green, and red from 20%.",
+    "Settings has System, Light and Dark appearance.",
+    "Faster refresh: charts and runs load only when you open them."
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "versionCode": 2,
+      "notes": [
+        "New Quotas, Activity and Devices screens that match the web dashboard.",
+        "Quota left is green, and red from 20%.",
+        "Settings has System, Light and Dark appearance.",
+        "Faster refresh: charts and runs load only when you open them."
+      ]
+    },
     {
       "version": "0.1.0",
       "versionCode": 1,
