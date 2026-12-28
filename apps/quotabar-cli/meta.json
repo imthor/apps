@@ -4,7 +4,7 @@
   "order": 2,
   "category": "CLI · Rust",
   "platform": "cli",
-  "versionLabel": "v0.1.7 · Rust CLI",
+  "versionLabel": "v0.1.8 · Rust CLI",
   "ctaLabel": "View on GitHub",
   "ctaUrl": "https://github.com/imthor/quotabar",
   "installCommand": "cargo binstall --git https://github.com/imthor/quotabar quotabar",
