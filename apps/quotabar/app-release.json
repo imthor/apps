@@ -1,19 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0",
-  "versionCode": 3,
+  "version": "0.3.1",
+  "versionCode": 4,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-28T19:13:15.712Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.3.0/quotabar-v0.3.0.apk",
-  "sizeBytes": 7276626,
-  "sha256": "871a8eca1ad5204742a1643e65a19b3a3f4e5e63c84e0bc0798d4fb1f0a7d7b3",
+  "publishedAt": "2026-12-28T20:00:37.000Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.3.1/quotabar-v0.3.1.apk",
+  "sizeBytes": 7276578,
+  "sha256": "58baa2d576f8a370cfb01d06b052c693f52c3ccb928e8c5af12a90fb3db42737",
   "releaseNotes": [
-    "New home screen widget with logos, bars and reset times. Tap a tool to open it.",
-    "The widget and notifications refresh about every 30 minutes while the app is closed.",
-    "One switch in Settings notifies you when any quota resets.",
-    "The download is less than half the size."
+    "Pair with computers whose Tailscale address has a port, such as :8787."
   ],
   "changelog": [
+    {
+      "version": "0.3.1",
+      "versionCode": 4,
+      "notes": [
+        "Pair with computers whose Tailscale address has a port, such as :8787."
+      ]
+    },
     {
       "version": "0.3.0",
       "versionCode": 3,
