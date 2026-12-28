@@ -4,16 +4,21 @@
   "order": 2,
   "category": "CLI · Rust",
   "platform": "cli",
-  "versionLabel": "v0.1.9 · Rust CLI",
-  "ctaLabel": "View on GitHub",
-  "ctaUrl": "https://github.com/imthor/quotabar",
-  "installCommand": "cargo binstall --git https://github.com/imthor/quotabar quotabar",
-  "tagline": "Private local AI coding tool quota collector, CLI status view, web dashboard, and read-only API over Tailscale Serve.",
-  "summary": "A lightweight ~1.5 MB Rust binary that tracks Codex, Antigravity, Grok Build, and Claude Code quotas locally, prints aligned progress bars in the terminal via `quotabar status`, serves a local web dashboard, and pairs securely with the QuotaBar Android app over Tailscale Serve.",
+  "versionLabel": "v0.1.9 · crates.io",
+  "ctaLabel": "View on crates.io",
+  "ctaUrl": "https://crates.io/crates/quotabar",
+  "installCommand": "cargo binstall quotabar",
+  "tagline": "Track AI coding tool quotas locally from your terminal, browser, or phone.",
+  "summary": "Lightweight Rust CLI that tracks Claude Code, Codex, Grok Build, and Antigravity quotas on your own computer, shows them in the terminal or local web dashboard, and pairs with the QuotaBar Android app over Tailscale.",
   "links": [
     {
       "label": "GitHub",
       "href": "https://github.com/imthor/quotabar",
+      "external": true
+    },
+    {
+      "label": "crates.io",
+      "href": "https://crates.io/crates/quotabar",
       "external": true
     },
     {

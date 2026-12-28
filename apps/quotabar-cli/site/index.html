@@ -18,8 +18,8 @@
       document.documentElement.setAttribute("data-theme", stored ?? (systemDark ? "dark" : "light"));
     })();
   </script>
-  <title>quotabar — Private AI Coding Quota Collector CLI</title>
-  <meta name="description" content="Lightweight Rust CLI collector, local web dashboard, and private Tailscale Serve API for AI coding tool quotas across your computers." />
+  <title>quotabar — Private AI Quota Collector CLI</title>
+  <meta name="description" content="Lightweight Rust CLI to track Claude Code, Codex, Grok Build, and Antigravity quotas on your own computer and pair with the QuotaBar Android app." />
   <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png" />
   <link rel="preload" href="../fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/dm-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -68,58 +68,59 @@
       <img class="hero-icon" src="./icon.png" alt="quotabar logo" width="64" height="64" />
       <div>
         <h1>quotabar</h1>
-        <p class="sub">Private local AI coding tool quota collector, dashboard, and read-only API.</p>
+        <p class="sub">Track AI coding tool quotas locally from your terminal, browser, or phone.</p>
       </div>
     </div>
 
     <div class="cta-box">
       <div class="cta-row">
-        <a class="btn-primary" href="https://github.com/imthor/quotabar" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        <code class="install-cmd">cargo binstall --git https://github.com/imthor/quotabar quotabar</code>
+        <a class="btn-primary" href="https://crates.io/crates/quotabar" target="_blank" rel="noopener noreferrer">View on crates.io</a>
+        <code class="install-cmd">cargo binstall quotabar</code>
       </div>
       <div class="cta-meta">v0.1.9 &middot; Rust CLI &middot; macOS, Linux &amp; Windows &middot; MIT License</div>
       <div class="links-row">
-        <a href="https://github.com/imthor/quotabar" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a>
+        <a href="https://crates.io/crates/quotabar" target="_blank" rel="noopener noreferrer">crates.io &#8599;</a>
+        <a href="https://github.com/imthor/quotabar" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
         <a href="https://github.com/imthor/quotabar/releases" target="_blank" rel="noopener noreferrer">Prebuilt Binaries &#8599;</a>
         <a href="../quotabar/">Android App &rarr;</a>
       </div>
     </div>
 
     <div class="story">
-      <p>Run <strong>quotabar</strong> on each of your computers to collect Codex and Antigravity quota windows locally on IPv4 loopback, store 30 days of history in SQLite, and pair with the <a href="../quotabar/">QuotaBar Android app</a> or Safari PWA over private Tailscale Serve&mdash;with zero cloud accounts or third-party servers.</p>
+      <p>Run <strong>quotabar</strong> on your computer to see how much quota you have left in Claude Code, Codex, Grok Build, and Antigravity. Everything stays local &mdash; view it in your terminal, browser, or pair with the <a href="../quotabar/">QuotaBar Android app</a> over Tailscale.</p>
     </div>
 
     <div class="feature-grid">
       <div class="feature">
-        <h3>One-Command <code>setup</code></h3>
-        <p><code>quotabar setup</code> creates a private data directory, generates 256-bit client tokens, detects installed CLIs, and registers a user background service (LaunchAgent, systemd, or Task Scheduler).</p>
+        <h3>One-Command Setup</h3>
+        <p><code>quotabar setup</code> detects your installed tools, creates a config file, and starts a background service on macOS, Linux, or Windows.</p>
       </div>
       <div class="feature">
-        <h3>Zero-Arg <code>pair</code></h3>
-        <p><code>quotabar pair</code> auto-detects your Tailscale MagicDNS URL, configures <code>tailscale serve --bg</code> (while blocking public Funnel exposure), and renders a terminal QR code.</p>
+        <h3>Terminal &amp; Web Dashboard</h3>
+        <p>Check quotas anytime with <code>quotabar status</code> or open the built-in local dashboard at <code>127.0.0.1:8787</code>.</p>
       </div>
       <div class="feature">
-        <h3>Local SQLite &amp; Web UI</h3>
-        <p>Binds strictly to <code>127.0.0.1</code>, serves an embedded dashboard, tracks cooking activity via optional hooks, and keeps 30 days of normalized snapshots.</p>
+        <h3>Private Phone Pairing</h3>
+        <p><code>quotabar pair</code> shares access over private Tailscale Serve and prints a QR code to scan from the <a href="../quotabar/">Android app</a>.</p>
       </div>
       <div class="feature">
-        <h3>Clean <code>uninstall</code></h3>
-        <p><code>quotabar uninstall</code> stops and removes the background service and its Tailscale Serve route while preserving data unless <code>--purge</code> is passed.</p>
+        <h3>Clean Uninstall</h3>
+        <p><code>quotabar uninstall</code> removes the background service and hooks, keeping your data unless you pass <code>--purge</code>.</p>
       </div>
     </div>
 
     <section class="section-box">
       <h2>Quick Setup</h2>
-      <pre class="code-block"><code># 1. Install prebuilt binary from GitHub Releases
-cargo binstall --git https://github.com/imthor/quotabar quotabar
+      <pre class="code-block"><code># Install prebuilt binary (or: cargo install quotabar)
+cargo binstall quotabar
 
-# 2. Generate private config &amp; install background service
+# Detect tools and start the background service
 quotabar setup
 
-# 3. View quotas directly in your terminal
-quotabar status --live
+# Check quotas in your terminal
+quotabar status
 
-# 4. Expose privately via Tailscale Serve and print pairing QR code
+# Pair with the QuotaBar Android app
 quotabar pair</code></pre>
     </section>
   </main>

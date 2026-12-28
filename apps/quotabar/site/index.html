@@ -19,7 +19,7 @@
     })();
   </script>
   <title>QuotaBar — Private AI Quota &amp; Reset Tracker</title>
-  <meta name="description" content="Private Android dashboard for AI coding tool quotas, reset countdowns, local reset alarms, cooking activity heatmaps, and verified in-app updates." />
+  <meta name="description" content="Private Android app for tracking AI coding tool quotas, reset countdowns, home-screen widget, and local reset reminders." />
   <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png" />
   <link rel="preload" href="../fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/dm-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -79,6 +79,7 @@
       </div>
       <div class="cta-meta">__VERSION_LABEL__ &middot; Android 12+ &middot; ARM64 &middot; Released __PUBLISHED_DATE__</div>
       <div class="links-row">
+        <a href="../quotabar-cli/">CLI Collector &rarr;</a>
         <a href="__RELEASE_URL__" target="_blank" rel="noopener noreferrer">GitHub Release &#8599;</a>
         <a href="./v1/app.json">Release Manifest (JSON)</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
@@ -86,25 +87,25 @@
     </div>
 
     <div class="story">
-      <p><strong>Your usage stays on your own devices.</strong> Connect one or more private Rust collectors over Tailscale Serve to see which coding tools are ready, track reset windows, review cooking activity, and schedule local Android reset alerts &mdash; or explore built-in sample data first.</p>
+      <p><strong>Your usage stays on your own devices.</strong> Pair with the <a href="../quotabar-cli/">quotabar CLI</a> running on your computer over Tailscale to see how much quota is left in Claude Code, Codex, Grok Build, and Antigravity &mdash; or try the built-in sample data first.</p>
     </div>
 
     <div class="feature-grid">
       <div class="feature">
-        <h3>Unified Quota Windows</h3>
-        <p>Combines 5-hour and weekly quota windows across your computers without summing percentages or sending data to third-party servers.</p>
+        <h3>All Your Tools</h3>
+        <p>See 5-hour and weekly quota windows across your computers in one place, with no third-party servers.</p>
       </div>
       <div class="feature">
-        <h3>Local Reset Alarms &amp; Widget</h3>
-        <p>Schedule per-window local Android alarms that survive reboots, plus a home-screen widget showing what each tool has left and when it resets.</p>
+        <h3>Widget &amp; Reset Alerts</h3>
+        <p>Check remaining quotas from a home-screen widget and get local notifications when a window resets.</p>
       </div>
       <div class="feature">
-        <h3>Cooking Activity &amp; Offline Cache</h3>
-        <p>Tracks completed runs with heatmaps and streaks, and keeps your latest snapshots readable offline.</p>
+        <h3>Activity &amp; Offline View</h3>
+        <p>Review usage history and streaks over time, and keep your latest snapshots readable offline.</p>
       </div>
       <div class="feature">
         <h3>Private &amp; Self-Updating</h3>
-        <p>Zero ads, zero analytics, <code>AD_ID</code> blocked, and built-in SHA-256 + signing-certificate verified in-app updates.</p>
+        <p>No ads or analytics, with built-in signed updates verified before install.</p>
       </div>
     </div>
 
