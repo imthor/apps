@@ -1,16 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.1",
-  "versionCode": 4,
+  "version": "0.3.2",
+  "versionCode": 5,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-28T20:00:37.000Z",
-  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.3.1/quotabar-v0.3.1.apk",
-  "sizeBytes": 7276578,
-  "sha256": "58baa2d576f8a370cfb01d06b052c693f52c3ccb928e8c5af12a90fb3db42737",
+  "publishedAt": "2026-12-28T21:05:08.338Z",
+  "apkUrl": "https://github.com/imthor/apps/releases/download/quotabar-v0.3.2/quotabar-v0.3.2.apk",
+  "sizeBytes": 7277834,
+  "sha256": "efd5fda314f3d399690693fa4decf57087b8e5b698ee56a69502de644ec41251",
   "releaseNotes": [
-    "Pair with computers whose Tailscale address has a port, such as :8787."
+    "5-hour limits are always on the left and weekly limits on the right.",
+    "Quotas take less space: each limit fits on two lines.",
+    "Notifications show the logo of the tool that reset."
   ],
   "changelog": [
+    {
+      "version": "0.3.2",
+      "versionCode": 5,
+      "notes": [
+        "5-hour limits are always on the left and weekly limits on the right.",
+        "Quotas take less space: each limit fits on two lines.",
+        "Notifications show the logo of the tool that reset."
+      ]
+    },
     {
       "version": "0.3.1",
       "versionCode": 4,

@@ -5,7 +5,7 @@
   "tagline": "Private quota tracking and reset reminders on Android.",
   "summary": "Check remaining quotas for Claude Code, Codex, Grok Build, and Antigravity across your computers, with a home-screen widget, reset reminders, and verified in-app updates. Connects to the quotabar CLI over Tailscale.",
   "platform": "android",
-  "releaseUrl": "https://github.com/imthor/apps/releases/tag/quotabar-v0.3.1",
+  "releaseUrl": "https://github.com/imthor/apps/releases/tag/quotabar-v0.3.2",
   "links": [
     {
       "label": "CLI",
