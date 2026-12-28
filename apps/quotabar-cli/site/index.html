@@ -75,9 +75,9 @@
     <div class="cta-box">
       <div class="cta-row">
         <a class="btn-primary" href="https://github.com/imthor/quotabar" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        <code class="install-cmd">cargo binstall quotabar</code>
+        <code class="install-cmd">cargo binstall --git https://github.com/imthor/quotabar quotabar</code>
       </div>
-      <div class="cta-meta">v0.1.1 &middot; Rust CLI &middot; macOS, Linux &amp; Windows &middot; MIT License</div>
+      <div class="cta-meta">v0.1.2 &middot; Rust CLI &middot; macOS, Linux &amp; Windows &middot; MIT License</div>
       <div class="links-row">
         <a href="https://github.com/imthor/quotabar" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a>
         <a href="https://github.com/imthor/quotabar/releases" target="_blank" rel="noopener noreferrer">Prebuilt Binaries &#8599;</a>
@@ -110,17 +110,17 @@
 
     <section class="section-box">
       <h2>Quick Setup</h2>
-      <pre class="code-block"><code># 1. Install prebuilt binary (or build from source with `cargo install quotabar`)
-cargo binstall quotabar
+      <pre class="code-block"><code># 1. Install prebuilt binary from GitHub Releases
+cargo binstall --git https://github.com/imthor/quotabar quotabar
 
 # 2. Generate private config &amp; install background service
 quotabar setup
 
-# 3. Expose privately via Tailscale Serve and print pairing QR code
-quotabar pair
+# 3. View quotas directly in your terminal
+quotabar status --live
 
-# Optional: try without accounts
-quotabar demo partial</code></pre>
+# 4. Expose privately via Tailscale Serve and print pairing QR code
+quotabar pair</code></pre>
     </section>
   </main>
 

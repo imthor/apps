@@ -4,12 +4,12 @@
   "order": 2,
   "category": "CLI · Rust",
   "platform": "cli",
-  "versionLabel": "v0.1.1 · Rust CLI",
+  "versionLabel": "v0.1.2 · Rust CLI",
   "ctaLabel": "View on GitHub",
   "ctaUrl": "https://github.com/imthor/quotabar",
-  "installCommand": "cargo binstall quotabar",
-  "tagline": "Private local AI coding tool quota collector, web dashboard, and read-only API over Tailscale Serve.",
-  "summary": "A lightweight ~1.5 MB Rust binary that polls local Codex and Antigravity CLIs every 5 minutes, stores 30 days of quota history in SQLite, serves a local web dashboard, and pairs securely with the QuotaBar Android app over Tailscale Serve with a single QR scan.",
+  "installCommand": "cargo binstall --git https://github.com/imthor/quotabar quotabar",
+  "tagline": "Private local AI coding tool quota collector, CLI status view, web dashboard, and read-only API over Tailscale Serve.",
+  "summary": "A lightweight ~1.5 MB Rust binary that tracks Codex, Antigravity, Grok Build, and Claude Code quotas locally, prints aligned progress bars in the terminal via `quotabar status`, serves a local web dashboard, and pairs securely with the QuotaBar Android app over Tailscale Serve.",
   "links": [
     {
       "label": "GitHub",
